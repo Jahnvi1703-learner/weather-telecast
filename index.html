@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="icon-btn" aria-label="Menu">▦</button>
+    <button class="icon-btn" aria-label="Alerts">🔔</button>
+    <div class="loc"><span class="dot"></span><span id="locName">Gwalior, India</span></div>
+
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="Search city…" autocomplete="off" aria-label="Search city">
+      <ul id="suggest" class="suggest" hidden></ul>
+    </div>
+
+    <div class="theme" role="group" aria-label="Theme">
+      <button id="lightBtn" aria-label="Light theme">☀</button>
+      <button id="darkBtn" class="on" aria-label="Dark theme">☾</button>
+    </div>
+    <div class="avatar" aria-hidden="true">G</div>
+  </header>
+
+  <!-- Forecast row + rain chart -->
+  <section class="row1">
+    <div class="forecast">
+      <div class="toolbar">
+        <nav class="tabs" id="tabs">
+          <button data-tab="today">Today</button>
+          <button data-tab="tomorrow">Tomorrow</button>
+          <button data-tab="week" class="on">Next 7 days</button>
+        </nav>
+        <div class="seg" id="modes">
+          <button data-mode="forecast" class="on">Forecast</button>
+          <button data-mode="aq">Air quality</button>
+        </div>
+      </div>
+      <div id="cards" class="cards"><p class="empty">Loading forecast…</p></div>
+    </div>
+
+    <div class="rain">
+      <h3>Chance of rain</h3>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <!-- Map + cities -->
+  <section class="row2">
+    <div class="mapbox">
+      <div class="head"><h3>Global map</h3><span class="chip" id="mapHint">Tap a pin to open a city</span></div>
+      <div id="map"></div>
+    </div>
+    <div class="cities">
+      <div class="head"><h3>Other large cities</h3></div>
+      <div id="cityList" class="city-list"></div>
+    </div>
+  </section>
+
+  <p class="credit">Data by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © OpenStreetMap, © CARTO</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
